@@ -20,7 +20,7 @@ router.get("/all-areas-users", auth, async (req, res) => {
   try {
     const users = await User.find()
       .populate("area", "name")
-      .select("name email phone area");
+      .select("name email phone area ppaNo");
 
     res.json(users);
   } catch (err) {
@@ -35,7 +35,7 @@ router.get("/my-area-users", auth, async (req, res) => {
       return res.status(400).json({ message: "No area assigned to you yet" });
 
     const users = await User.find({ area: req.user.area })
-      .select("name email phone")
+      .select("name email phone ppaNo")
       .lean();
 
     res.json(users);
