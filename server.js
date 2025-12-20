@@ -7,6 +7,9 @@ const connectDB = require("./config/db");
 const app = express();
 connectDB();
 
+app.get("/", (req, res) => {
+  res.send("Backend is running 🚀");
+});
 app.use(cors());
 app.use(express.json());
 
